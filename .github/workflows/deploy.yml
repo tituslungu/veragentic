@@ -33,7 +33,6 @@ jobs:
 
   # Mirror the same files to tituslungu/veragentic-tech, which serves them at veragentic.tech.
   mirror:
-    needs: deploy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
