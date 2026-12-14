@@ -44,9 +44,9 @@ jobs:
           mkdir -p ~/.ssh && printf '%s\n' "$MIRROR_DEPLOY_KEY" > ~/.ssh/mirror && chmod 600 ~/.ssh/mirror
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/mirror -o StrictHostKeyChecking=accept-new"
           git clone -q git@github.com:tituslungu/veragentic-tech.git mirror
-          find mirror -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md -exec rm -rf {} +
+          find mirror -mindepth 1 -maxdepth 1 ! -name .git ! -name README.md -exec rm -rf {} +
           cp -r index.html 404.html assets favicon.svg favicon.ico apple-touch-icon.png icon-192.png icon-512.png robots.txt sitemap.xml mirror/
-          echo veragentic.tech > mirror/CNAME
+          echo veragentic.tech > mirror/CNAME && touch mirror/.nojekyll
           cd mirror
           git config user.name tituslungu && git config user.email tituslungu@users.noreply.github.com
           git add -A
