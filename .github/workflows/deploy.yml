@@ -46,8 +46,10 @@ jobs:
           find mirror -mindepth 1 -maxdepth 1 ! -name .git ! -name README.md -exec rm -rf {} +
           cp -r index.html 404.html assets favicon.svg favicon.ico apple-touch-icon.png icon-192.png icon-512.png robots.txt sitemap.xml mirror/
           echo veragentic.tech > mirror/CNAME && touch mirror/.nojekyll
-          # Email addresses on the .tech site use the .tech domain (forwarded to the same inbox).
-          grep -rlZ --include='*.html' --include='*.js' '@veragentic\.ai' mirror | xargs -0 -r sed -i 's/@veragentic\.ai/@veragentic.tech/g'
+          # The .tech site is a standalone copy: every veragentic.ai reference (emails, canonical, OG tags,
+          # structured data, sitemap, form subject) becomes veragentic.tech, and it gets its own share image.
+          grep -rlZ --include='*.html' --include='*.js' --include='*.xml' --include='*.txt' 'veragentic\.ai' mirror | xargs -0 -r sed -i 's/veragentic\.ai/veragentic.tech/g'
+          mv mirror/assets/img/og-tech.png mirror/assets/img/og.png
           cd mirror
           git config user.name tituslungu && git config user.email tituslungu@users.noreply.github.com
           git add -A
