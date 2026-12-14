@@ -46,6 +46,8 @@ jobs:
           find mirror -mindepth 1 -maxdepth 1 ! -name .git ! -name README.md -exec rm -rf {} +
           cp -r index.html 404.html assets favicon.svg favicon.ico apple-touch-icon.png icon-192.png icon-512.png robots.txt sitemap.xml mirror/
           echo veragentic.tech > mirror/CNAME && touch mirror/.nojekyll
+          # Email addresses on the .tech site use the .tech domain (forwarded to the same inbox).
+          grep -rlZ --include='*.html' --include='*.js' '@veragentic\.ai' mirror | xargs -0 -r sed -i 's/@veragentic\.ai/@veragentic.tech/g'
           cd mirror
           git config user.name tituslungu && git config user.email tituslungu@users.noreply.github.com
           git add -A
